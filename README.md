@@ -134,7 +134,7 @@ Each store is sent as its **own message** — first Google Play, then App Store:
    ...
   10. Roblox ⭐4.45   ▼1
 
-  *14. Free Fire India — #14 in Top Grossing ⭐4.14   ▲2*
+  *Free Fire India — #14 in Top Grossing ⭐4.14   ▲2*
 ```
 
 The last (bold) line comes from `APPSTORE_HIGHLIGHT`. A highlighted app is also written
