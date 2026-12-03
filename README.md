@@ -133,10 +133,11 @@ Each store is sent as its **own message** — first Google Play, then App Store:
    1. Pokémon GO ⭐3.77   =
    ...
   10. Roblox ⭐4.45   ▼1
-  📌 Free Fire India — #14 in Top Grossing ⭐4.14   ▲2
+
+  *14. Free Fire India — #14 in Top Grossing ⭐4.14   ▲2*
 ```
 
-The 📌 line comes from `APPSTORE_HIGHLIGHT`. A highlighted app is also written
+The last (bold) line comes from `APPSTORE_HIGHLIGHT`. A highlighted app is also written
 to the history CSV even when it ranks below `HISTORY_DEPTH`, so its movement
 (▲/▼) works from the second run on.
 
