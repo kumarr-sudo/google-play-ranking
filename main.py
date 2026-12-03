@@ -307,18 +307,24 @@ def section_lines(store, collection, category, chart, prev_map):
         tag = f"   {tag}" if tag else ""
         lines.append(f"  {a['rank']:>2}. {a['title']}{price}{star}{tag}")
 
-    # Highlighted apps go last, with their rank even when outside the top N.
-    for app_id, a in highlighted(store, collection, chart):
+    # Highlighted apps go last, in bold, with their rank even when outside the top N.
+    # The blank line ends the markdown list above, and starting the line with the
+    # bold marker (not "14.") stops it being parsed as a list item -- otherwise
+    # SeaTalk/Discord glue it onto item 10 or renumber it.
+    hl = highlighted(store, collection, chart)
+    if hl:
+        lines.append("")
+    for app_id, a in hl:
         if a:
             star = f" ⭐{a['score']}" if a["score"] is not None else ""
             tag, _, _ = movement(prev_map, a)
             # No 🆕 here: a highlighted app below HISTORY_DEPTH only gets logged
             # from the first run that highlights it, so "new" would be misleading.
             tag = f"   {tag}" if tag and tag != "🆕" else ""
-            lines.append(f"  📌 {a['title']} — #{a['rank']} in "
-                         f"{collection_label(collection)}{star}{tag}")
+            lines.append(f"  *{a['rank']}. {a['title']} — #{a['rank']} in "
+                         f"{collection_label(collection)}{star}{tag}*")
         else:
-            lines.append(f"  📌 {app_id} — not in top {len(chart)} {collection_label(collection)}")
+            lines.append(f"  *{app_id} — not in top {len(chart)} {collection_label(collection)}*")
 
     return lines
 
