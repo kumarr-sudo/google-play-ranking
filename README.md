@@ -77,6 +77,8 @@ TOP_N=5 COLLECTION=GROSSING COUNTRY=id TRACK_APPS="com.dts.freefireth,com.mobile
 | `RANK_DEPTH` | `200` | How deep to fetch when locating tracked apps (App Store is capped at 100). |
 | `TRACK_APPS` | *(none)* | Comma-separated Google Play package IDs to report the rank of. |
 | `APPSTORE_TRACK_APPS` | *(none)* | Comma-separated App Store IDs (`6449933265`) or bundle IDs (`com.garena.game.ffi`). |
+| `APPSTORE_HIGHLIGHT` | *(none)* | Adds an app's rank as the **last line** of one App Store chart, even outside the top N: comma-separated `COLLECTION:APP_ID` pairs, e.g. `GROSSING:com.garena.game.ffi`. The workflow sets this to Free Fire India in Top Grossing. |
+| `HIGHLIGHT` | *(none)* | Same as `APPSTORE_HIGHLIGHT`, for Google Play (e.g. `GROSSING:com.dts.freefiremax`). |
 | `HISTORY_FILE` | `history.csv` | Google Play CSV log file; `""` disables history. |
 | `APPSTORE_HISTORY_FILE` | `history_appstore.csv` | App Store CSV log file; `""` disables it. |
 | `HISTORY_DEPTH` | `25` | Top N per chart written to the CSV each run. |
@@ -130,7 +132,13 @@ Each store is sent as its **own message** — first Google Play, then App Store:
 *Top Grossing Games — IN*
    1. Pokémon GO ⭐3.77   =
    ...
+  10. Roblox ⭐4.45   ▼1
+  📌 Free Fire India — #14 in Top Grossing ⭐4.14   ▲2
 ```
+
+The 📌 line comes from `APPSTORE_HIGHLIGHT`. A highlighted app is also written
+to the history CSV even when it ranks below `HISTORY_DEPTH`, so its movement
+(▲/▼) works from the second run on.
 
 If one chart fails to fetch (or one message fails to send), the others are still
 posted (with a ⚠️ line for a broken chart) and the run is marked failed so you
