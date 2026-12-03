@@ -57,6 +57,22 @@ TRACK_APPS   = [p.strip() for p in os.environ.get("TRACK_APPS", "").split(",") i
 # App Store apps to track: numeric App Store IDs or bundle IDs, e.g. "6449933265,com.garena.game.ffi"
 APPSTORE_TRACK_APPS = [p.strip() for p in os.environ.get("APPSTORE_TRACK_APPS", "").split(",") if p.strip()]
 
+
+def _parse_highlights(value):
+    """"GROSSING:com.garena.game.ffi,TOP_FREE:..." -> [("GROSSING", "com.garena.game.ffi"), ...]"""
+    out = []
+    for item in value.split(","):
+        col, _, app = item.strip().partition(":")
+        if col and app:
+            out.append((col.strip().upper(), app.strip()))
+    return out
+
+
+# Apps whose rank is added as a line at the END of one chart's section (even when
+# outside the top N), as comma-separated "COLLECTION:APP_ID" pairs.
+HIGHLIGHT          = _parse_highlights(os.environ.get("HIGHLIGHT", ""))
+APPSTORE_HIGHLIGHT = _parse_highlights(os.environ.get("APPSTORE_HIGHLIGHT", ""))
+
 # History log: appends top HISTORY_DEPTH apps per category to a CSV each run.
 # Set HISTORY_FILE="" to disable. TZ_OFFSET/TZ_LABEL stamp the local time (India = +05:30 IST).
 HISTORY_FILE  = os.environ.get("HISTORY_FILE", "history.csv").strip()
@@ -190,12 +206,13 @@ def get_appstore_chart(collection, category, num, country):
 # Per-store settings, so the rest of the pipeline is store-agnostic.
 STORES = {
     "PLAY": {
-        "label": "Google Play", "charts": CHARTS, "track": TRACK_APPS,
+        "label": "Google Play", "charts": CHARTS, "track": TRACK_APPS, "highlight": HIGHLIGHT,
         "history": HISTORY_FILE, "max_depth": None,
         "fetch": lambda col, cat, num: get_chart(col, cat, num, LANG, COUNTRY),
     },
     "APPSTORE": {
         "label": "App Store", "charts": APPSTORE_CHARTS, "track": APPSTORE_TRACK_APPS,
+        "highlight": APPSTORE_HIGHLIGHT,
         "history": APPSTORE_HISTORY_FILE, "max_depth": APPSTORE_MAX,
         "fetch": lambda col, cat, num: get_appstore_chart(col, cat, num, COUNTRY),
     },
@@ -254,13 +271,25 @@ def section_header(store, collection, category):
     return f"*{collection_label(collection)} {category_label(category)} — {COUNTRY.upper()}*"
 
 
+def _index_by_id(chart):
+    """{appId or bundleId: app} so apps can be looked up by either ID."""
+    by_id = {a["appId"]: a for a in chart}
+    by_id.update({a["bundleId"]: a for a in chart if a.get("bundleId")})
+    return by_id
+
+
+def highlighted(store, collection, chart):
+    """[(app_id, app_or_None)] for this chart's HIGHLIGHT entries."""
+    by_id = _index_by_id(chart)
+    return [(app_id, by_id.get(app_id)) for col, app_id in store["highlight"] if col == collection]
+
+
 def section_lines(store, collection, category, chart, prev_map):
     """Return the text lines for one chart section, with movement tags."""
     lines = [section_header(store, collection, category)]
 
     if store["track"]:
-        by_id = {a["appId"]: a for a in chart}
-        by_id.update({a["bundleId"]: a for a in chart if a.get("bundleId")})
+        by_id = _index_by_id(chart)
         for pkg in store["track"]:
             a = by_id.get(pkg)
             if a:
@@ -278,11 +307,25 @@ def section_lines(store, collection, category, chart, prev_map):
         tag = f"   {tag}" if tag else ""
         lines.append(f"  {a['rank']:>2}. {a['title']}{price}{star}{tag}")
 
+    # Highlighted apps go last, with their rank even when outside the top N.
+    for app_id, a in highlighted(store, collection, chart):
+        if a:
+            star = f" ⭐{a['score']}" if a["score"] is not None else ""
+            tag, _, _ = movement(prev_map, a)
+            # No 🆕 here: a highlighted app below HISTORY_DEPTH only gets logged
+            # from the first run that highlights it, so "new" would be misleading.
+            tag = f"   {tag}" if tag and tag != "🆕" else ""
+            lines.append(f"  📌 {a['title']} — #{a['rank']} in "
+                         f"{collection_label(collection)}{star}{tag}")
+        else:
+            lines.append(f"  📌 {app_id} — not in top {len(chart)} {collection_label(collection)}")
+
     return lines
 
 
-def append_history(history_file, now, collection, category, chart, prev_map):
-    """Append the top HISTORY_DEPTH apps of one chart to the CSV log, with movement."""
+def append_history(history_file, now, collection, category, chart, prev_map, extra=()):
+    """Append the top HISTORY_DEPTH apps of one chart (plus any `extra` apps ranked
+    below that, e.g. highlighted ones) to the CSV log, with movement."""
     if not history_file:
         return
     header = ["run_at", "date", "time", "country", "collection", "category",
@@ -296,7 +339,8 @@ def append_history(history_file, now, collection, category, chart, prev_map):
         w = csv.writer(f)
         if not exists:
             w.writerow(header)
-        for a in chart[:HISTORY_DEPTH]:
+        below = [a for a in extra if a and a["rank"] > HISTORY_DEPTH]
+        for a in chart[:HISTORY_DEPTH] + sorted(below, key=lambda a: a["rank"]):
             _, change, prev_rank = movement(prev_map, a)
             row = [
                 now.strftime("%Y-%m-%d %H:%M:%S ") + TZ_LABEL,
@@ -388,7 +432,7 @@ def main():
     for store in active:
         title = f"📊 {store['label']} Rankings — {COUNTRY.upper()}"
         lines = [f"🕒 {stamp}   (vs previous run:  ▲ up · ▼ down · 🆕 new)", ""]
-        depth = max(RANK_DEPTH if store["track"] else 0, TOP_N,
+        depth = max(RANK_DEPTH if store["track"] or store["highlight"] else 0, TOP_N,
                     HISTORY_DEPTH if store["history"] else 0, 1)
         if store["max_depth"]:
             depth = min(depth, store["max_depth"])
@@ -410,7 +454,8 @@ def main():
                 lines.append("  ⚠️ could not fetch this chart today")
                 continue
             lines.extend(section_lines(store, collection, category, chart, prev_map))
-            append_history(store["history"], now, collection, category, chart, prev_map)
+            extra = [a for _, a in highlighted(store, collection, chart)]
+            append_history(store["history"], now, collection, category, chart, prev_map, extra)
 
         # Always echo to console (diagnostic + GitHub Actions log).
         print(title)
