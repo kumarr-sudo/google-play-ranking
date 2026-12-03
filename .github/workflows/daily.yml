@@ -32,6 +32,10 @@ jobs:
       TRACK_APPS:    ""            # e.g. "com.dts.freefiremax,com.pubg.imobile"
       # App Store apps to track: numeric App Store IDs or bundle IDs (optional):
       APPSTORE_TRACK_APPS: ""      # e.g. "6449933265,com.garena.game.ffi"
+      # Add an app's rank as the LAST line of one chart (even outside the top N):
+      # comma-separated "COLLECTION:APP_ID" pairs. HIGHLIGHT is the Google Play equivalent.
+      APPSTORE_HIGHLIGHT: "GROSSING:com.garena.game.ffi"   # Free Fire India in Top Grossing
+      HIGHLIGHT:          ""
       # ---- History log ----
       HISTORY_FILE:  "history.csv" # "" to disable; committed back after each run
       APPSTORE_HISTORY_FILE: "history_appstore.csv"   # App Store log, same columns + bundle_id
