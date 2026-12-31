@@ -8199,3 +8199,53 @@ run_at,date,time,country,collection,category,rank,prev_rank,change,app_id,title,
 2026-12-31 00:08:00 IST,2026-12-31,00:08,IN,GROSSING,GAME,23,25,+2,com.merge.game.foodstars,Foodstars: Merge & Cook,4.14,Happibits Game
 2026-12-31 00:08:00 IST,2026-12-31,00:08,IN,GROSSING,GAME,24,23,-1,com.kabam.marvelbattle,Marvel Contest of Champions,4.3,"Kabam Games, Inc."
 2026-12-31 00:08:00 IST,2026-12-31,00:08,IN,GROSSING,GAME,25,22,-3,com.miniclip.eightballpool,8 Ball Pool,4.69,Miniclip.com
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,1,2,+1,com.garena.game.ffi,Free Fire India,4.48,Garena International III
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,2,1,-1,com.Skorax.SapuaBhaiGame,Sapua Bhai Life Simulator,4.42,Skorax
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,3,4,+1,com.Skorax.SheruBhaiGame,Sheru Bhai Life Simulator Game,4.41,Skorax
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,4,3,-1,br.pipacombate4.maiworm,Kite Flying: Pipa Combate 4,4.34,RAFAEL MAIWORM HOELTZ
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,5,7,+2,com.ludo.king,Ludo King®,3.96,Gametion
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,6,8,+2,com.jo.indian.bike.simulator.game,Sapua Bhai Game Life Simulator,3.85,Joy Orbit
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,7,9,+2,com.krafton.bgmilite,BGMI Air,4.59,"KRAFTON, Inc."
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,8,5,-3,com.sniper.shoot.hide.game,Shoot & Hide,4.41,CrazyLabs LTD
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,9,6,-3,com.gameberry.sherubhai.simulator,Sheru Bhai Simulator Game 3D,4.23,Gameberry Labs
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,10,13,+3,com.easybrain.arrow.puzzle.game,Arrow Puzzle: Tap Puzzle Games,4.54,Easybrain
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,11,10,-1,io.voodoo.paper2,Paper.io 2,4.27,VOODOO
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,12,11,-1,com.roblox.client,Roblox,4.71,Roblox Corporation
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,13,12,-1,com.dts.freefiremax,Free Fire MAX,4.35,GARENA INTERNATIONAL I
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,14,16,+2,com.sled.surfers.game,Sled Surfers,4.36,CrazyLabs LTD
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,15,18,+3,com.dng.gangster.mafia.open.world.game,Sheru Bhai Royal Life Sim,3.69,Mega Driving Games
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,16,22,+6,com.bubbleshooter.bubblepop.popbubbles,Sheru Bhai Game Life Simulator,4.33,Quizango Media Private Limited
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,17,19,+2,com.peg.gangster.game.crime.game,Sheru Bhai Game Life Simulator,3.77,PrimElite Game
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,18,24,+6,com.ta.strike.ops,FPS Strike Ops : Modern Arena,4.09,FPS Shooter & Action Game
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,19,14,-5,com.rubygames.assassin,Hunter Assassin,4.09,Ruby Games AS
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,20,,NEW,com.vincentb.MobControl,Mob Control,4.0,VOODOO
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,21,,NEW,com.mt.sheru.bhai.aura.games.life.simulator,Sheru Bhai Rich Life 3D Games,3.74,Maritime Simulation Games
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,22,20,-2,com.rioo.runnersubway,Subway Princess Runner,3.93,Ivy
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,23,21,-2,com.at.aa.canon.bla.festo.game,Sapua Bhai: Life Simulator,3.95,Apps Tree Pvt Ltd
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,24,,NEW,com.ggl.aa.bus.sim.indo,Sapua Bhai Life Game Sim 3D,4.34,GGL LINE ( PRIVATE ) LIMITED
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,TOP_FREE,GAME,25,15,-10,com.fungames.blockcraft,Block Craft 3D：Building Game,4.3,Wildlife Studios
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,1,1,0,com.dts.freefiremax,Free Fire MAX,4.35,GARENA INTERNATIONAL I
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,2,2,0,com.garena.game.ffi,Free Fire India,4.48,Garena International III
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,3,3,0,com.pubg.imobile,BGMI: FPS Battle Royale,4.43,"KRAFTON, Inc."
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,4,4,0,com.roblox.client,Roblox,4.71,Roblox Corporation
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,5,5,0,com.moonactive.coinmaster,Coin Master,4.58,Moon Active
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,6,6,0,com.king.candycrushsaga,Candy Crush Saga,4.43,King
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,7,7,0,jp.konami.pesam,eFootball™,4.5,KONAMI
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,8,8,0,com.run.tower.defense,Kingshot,4.34,Century Games PTE. LTD.
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,9,9,0,com.ea.gp.fifamobile,EA SPORTS FC Soccer Mobile 27,4.5,ELECTRONIC ARTS
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,10,11,+1,com.monopoly.dream.idle.king,Top Tycoon: Coin Theme Empire,4.56,Topzest Games
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,11,10,-1,com.playrix.gardenscapes,Gardenscapes,4.52,Playrix
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,12,12,0,com.krafton.bgmilite,BGMI Air,4.59,"KRAFTON, Inc."
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,13,13,0,com.teenpatti.hd.gold,Teen Patti GOLD: 3 Patti Rummy,4.29,Moonfrog
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,14,14,0,com.chess,Chess - Play and Learn Online,4.67,Chess.com
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,15,15,0,com.fatmerge.global,Tasty Travels: Merge Game,4.23,Century Games PTE. LTD.
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,16,16,0,com.ea.gp.fifaultimate,EA SPORTS FC™ 27 Companion,3.15,ELECTRONIC ARTS
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,17,17,0,io.randomco.travel,Travel Town - Merge Adventure,4.25,Magmatic Games!
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,18,20,+2,com.dreamgames.royalmatch,Royal Match,4.44,"Dream Games, Ltd."
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,19,19,0,com.playrix.township,Township,4.67,Playrix
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,20,18,-2,com.supercell.clashofclans,Clash of Clans,4.49,Supercell
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,21,21,0,com.gof.global,Whiteout Survival,4.1,Century Games PTE. LTD.
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,22,22,0,com.ludo.king,Ludo King®,3.96,Gametion
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,23,23,0,com.merge.game.foodstars,Foodstars: Merge & Cook,4.07,Happibits Game
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,24,,NEW,com.activision.callofduty.shooter,Call of Duty®: Mobile,4.26,"Activision Publishing, Inc."
+2026-12-31 19:26:39 IST,2026-12-31,19:26,IN,GROSSING,GAME,25,25,0,com.miniclip.eightballpool,8 Ball Pool,4.69,Miniclip.com
