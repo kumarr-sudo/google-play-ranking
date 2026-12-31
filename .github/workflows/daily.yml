@@ -1,11 +1,10 @@
 name: Daily game ranking (Google Play + App Store)
 
 on:
-  schedule:
-    # Runs every day at 5:00 PM IST. GitHub cron is always UTC.
-    # 17:00 IST = 11:30 UTC  (IST = UTC+5:30). Edit here to change the time.
-    - cron: "30 11 * * *"
-  workflow_dispatch: {}   # lets you run it manually from the Actions tab
+  # No GitHub `schedule:` -- GitHub's cron is best-effort and was firing hours late.
+  # cron-job.org calls the workflow_dispatch API every day at 10:00 IST instead
+  # (POST .../actions/workflows/daily.yml/dispatches, body {"ref":"main"}).
+  workflow_dispatch: {}   # used by cron-job.org; also lets you run it from the Actions tab
 
 permissions:
   contents: write   # lets the job commit history.csv back to the repo
