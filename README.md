@@ -6,8 +6,8 @@ a webhook (Slack, Discord, SeaTalk, or any custom endpoint). Can also report the
 **daily rank of specific games** you care about.
 
 - **Free.** No API key, no paid service.
-- **Serverless.** Runs on **GitHub Actions** — Google runs the schedule for you;
-  your PC doesn't need to be on.
+- **Serverless.** Runs on **GitHub Actions**, started every day at 10:00 IST by
+  [cron-job.org](https://cron-job.org); your PC doesn't need to be on.
 - **No dependencies.** `main.py` uses only the Python standard library.
 
 > Data sources:
@@ -28,7 +28,7 @@ a webhook (Slack, Discord, SeaTalk, or any custom endpoint). Can also report the
 | What counts as "the ranking"? | Position in a chart (Top Free / Grossing / Paid) for a category + country |
 | What do we send? | Top N of the chart, and/or the rank of specific package IDs |
 | Where does it go? | A webhook URL (Slack / Discord / generic JSON) |
-| What runs it, and is it guaranteed on? | GitHub Actions cron — serverless, always available |
+| What runs it, and is it guaranteed on? | GitHub Actions, triggered on time by cron-job.org — serverless, always available |
 
 ---
 
@@ -57,9 +57,32 @@ TOP_N=5 COLLECTION=GROSSING COUNTRY=id TRACK_APPS="com.dts.freefireth,com.mobile
 2. Repo **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `WEBHOOK_URL`  ·  Value: your webhook URL
 3. Edit the config block in [`.github/workflows/daily.yml`](.github/workflows/daily.yml)
-   (chart type, country, tracked apps, schedule time).
+   (chart type, country, tracked apps).
 4. **Actions** tab → run **“Daily game ranking (Google Play + App Store)”** once via *Run workflow*
-   to confirm it posts. After that it runs on the cron schedule automatically.
+   to confirm it posts.
+5. Schedule it (see [Daily trigger](#daily-trigger-cron-joborg)).
+
+### Daily trigger (cron-job.org)
+
+GitHub's own `schedule:` cron is best-effort and often fires **hours late**, so
+the workflow has no `schedule:`. Instead a free [cron-job.org](https://cron-job.org)
+job starts it through GitHub's API at exactly 10:00 IST:
+
+| Setting | Value |
+|---|---|
+| URL | `https://api.github.com/repos/kumarr-sudo/google-play-ranking/actions/workflows/daily.yml/dispatches` |
+| Schedule | Every day, 10:00, timezone `Asia/Kolkata` |
+| Method | `POST` |
+| Headers | `Authorization: Bearer <token>` · `Accept: application/vnd.github+json` |
+| Body | `{"ref":"main"}` |
+
+The token is a GitHub **fine-grained** personal access token: resource owner =
+your account, repository access = only this repo, permission **Actions: Read and
+write**. A successful call returns HTTP **204**. A `403 Resource not accessible
+by personal access token` means the token lacks that repo or that permission.
+When the token expires, generate a new one and paste it into the cron-job.org
+header. To change the time, edit the cron-job.org schedule; nothing in the repo
+needs to change.
 
 ---
 
@@ -220,4 +243,4 @@ function to change.
 - `main.py` — fetch (Google Play + App Store), format, send. Stdlib only.
 - `history.csv` / `history_appstore.csv` — the daily ranking logs.
 - `chart_payload.txt` — the (large) request body template for the chart endpoint.
-- `.github/workflows/daily.yml` — the daily schedule + config.
+- `.github/workflows/daily.yml` — the workflow + config (started daily by cron-job.org).
